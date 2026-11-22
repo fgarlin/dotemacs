@@ -606,49 +606,11 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
   (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
-(use-package treesit
-  :ensure nil
-  :preface
-  (defun mp-setup-install-grammars ()
-    "Install Tree-sitter grammars if they are absent."
-    (interactive)
-    (dolist (grammar
-             '((c . ("https://github.com/tree-sitter/tree-sitter-c" "v0.23.4"))
-               (cpp . ("https://github.com/tree-sitter/tree-sitter-cpp" "v0.23.4"))
-               (python . ("https://github.com/tree-sitter/tree-sitter-python" "v0.20.4"))
-               (rust . ("https://github.com/tree-sitter/tree-sitter-rust" "v0.21.2"))
-               (toml . ("https://github.com/tree-sitter/tree-sitter-toml" "v0.5.1"))))
-      (add-to-list 'treesit-language-source-alist grammar)
-      ;; Only install `grammar' if we don't already have it
-      ;; installed. However, if you want to *update* a grammar then
-      ;; this obviously prevents that from happening.
-      (unless (treesit-language-available-p (car grammar))
-        (treesit-install-language-grammar (car grammar)))))
-  :config
-  (mp-setup-install-grammars)
-  ;; Remap to tree-sitter major modes.
-  (dolist (mapping
-           '((c-mode . c-ts-mode)
-             (c++-mode . c++-ts-mode)
-             (python-mode . python-ts-mode)
-             (conf-toml-mode . toml-ts-mode)))
-    (add-to-list 'major-mode-remap-alist mapping)))
-
 ;;;;;;;;;;;;;;;
 ;; Languages ;;
 ;;;;;;;;;;;;;;;
 
-;; Markdown mode.
-(use-package markdown-mode
-  :ensure t
-  :mode ("README\\.md\\'" . gfm-mode)
-  :bind (:map markdown-mode-map
-              ("C-c C-e" . markdown-do))
-  :custom
-  ;; Do syntax highlighting inside code blocks.
-  (markdown-fontify-code-blocks-natively t))
-
-;; C/C++ stuff (Tree-sitter).
+;; C/C++ stuff (tree-sitter).
 (use-package c-ts-mode
   :ensure nil
   :preface
@@ -672,17 +634,17 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
   (c-ts-mode-indent-offset 4)
   (c-ts-mode-indent-style #'my/c-ts-indent-style))
 
-;; Random language modes
-(use-package cmake-mode :ensure t)
-(use-package meson-mode :ensure t)
-(use-package glsl-mode  :ensure t)
+;; Markdown (tree-sitter) comes installed by default in Emacs 31+
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
+  :config
+  (require 'markdown-ts-mode-x))
 
 ;;;;;;;;;;;;;;;;;;;;;;
 ;; Load custom lisp ;;
 ;;;;;;;;;;;;;;;;;;;;;;
 
-;; Load custom files.
-(add-to-list 'load-path (expand-file-name "user-lisp" user-emacs-directory))
 (require 'nasal-mode)
 
 ;; Load configuration specific to this Emacs installation, only if it exists.

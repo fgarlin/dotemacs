@@ -2,5 +2,4 @@
 !.gitignore
 !init.el
 !early-init.el
-!user-lisp/
-!user-lisp/*
+!user-lisp/nasal-mode.el

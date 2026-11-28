@@ -606,6 +606,12 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
   (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
+;; LLM stuff.
+(use-package gptel
+  :ensure t
+  :custom
+  (gptel-default-mode 'org-mode))
+
 ;;;;;;;;;;;;;;;
 ;; Languages ;;
 ;;;;;;;;;;;;;;;

@@ -606,11 +606,24 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
   (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
-;; LLM stuff.
+;; LLM stuff (gptel). NOTE: Remember that no model or backend are configured by
+;; default. Do that in `local.el' with `with-eval-after-load'.
 (use-package gptel
   :ensure t
+  :bind
+  (("C-c l" . gptel)
+   ("C-c s" . gptel-send)
+   ("C-c a" . gptel-menu)
+   ("C-c r" . gptel-rewrite))
   :custom
   (gptel-default-mode 'org-mode))
+
+;; Make Emacs an agent harness.
+(use-package gptel-agent
+  :ensure t
+  :config
+  ;; Read files from agents directory
+  (gptel-agent-update))
 
 ;;;;;;;;;;;;;;;
 ;; Languages ;;

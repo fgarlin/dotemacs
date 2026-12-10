@@ -661,5 +661,3 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
 (let ((local-file (expand-file-name "local.el" user-emacs-directory)))
   (when (file-exists-p local-file)
     (load-file local-file)))
-
-(provide 'init)

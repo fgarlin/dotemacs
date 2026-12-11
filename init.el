@@ -614,7 +614,11 @@ buffer is in `fundamental-mode', read-only or not file-visiting."
   :ensure t
   :bind
   (("C-c l" . eca)
-   ("C-c r" . eca-rewrite)))
+   ("C-c r" . eca-rewrite))
+  ;; Cycle the prompt history with M-p / M-n
+  (:map eca-chat-mode-map
+        ("M-p" . eca-chat--key-pressed-previous-prompt-history)
+        ("M-n" . eca-chat--key-pressed-next-prompt-history)))
 
 ;;;;;;;;;;;;;;;
 ;; Languages ;;
